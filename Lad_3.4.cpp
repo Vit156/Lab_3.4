@@ -4,27 +4,27 @@
 // Розгалуження, задане плоскою фігурою. 
 // Варіант 13 
 #include <iostream>
+#include <cmath>
 using namespace std;
 
 int main()
 {
-    double x;  // вхідний аргумент
-    double y;  // вхідний параметр
-    double r;  // внутрішній радіус (R1)
-    double R;  // зовнішній радіус (R2)
+    double x, y, R1, R2;
 
     cout << "x = "; cin >> x;
     cout << "y = "; cin >> y;
-    cout << "r = "; cin >> r;
-    cout << "R = "; cin >> R;
+    cout << "R1 = "; cin >> R1;
+    cout << "R2 = "; cin >> R2;
 
-    // розгалуження в повній формі
-    if ((x * x + y * y <= R * R && x <= 0) ||
-        (x * x + y * y >= r * r && x * x + y * y <= R * R && x >= 0 && y <= 0))
+    if ((x * x + y * y <= R2 * R2) && (y >= 0) && (x <= 0)||
+        (x * x + y * y >= R2 * R2) && (x * x + y * y <= R1 * R1) && (y <= 0) && (x >= 0))
+    {
         cout << "yes" << endl;
+    }
     else
+    {
         cout << "no" << endl;
+    }
 
-    cin.get();
     return 0;
 }
